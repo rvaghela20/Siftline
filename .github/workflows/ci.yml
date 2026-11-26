@@ -1,0 +1,34 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test-and-eval:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node-version: ['24', '26']
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js ${{ matrix.node-version }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+
+      - name: Run unit and integration tests
+        run: npm test
+
+      - name: Run golden and enterprise RAG benchmarks
+        run: |
+          npm run eval -- --verbose
+          node src/cli/main.ts eval --suite enterprise --verbose
+
+      - name: Run offline demo pipeline
+        run: npm run demo

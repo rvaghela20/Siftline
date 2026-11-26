@@ -1,0 +1,29 @@
+{
+  "name": "siftline",
+  "version": "0.1.0",
+  "description": "Siftline — Self-corrective bi-temporal graph RAG engine with FTS5 BM25F, HippoRAG-2 PPR, ColBERT-Lite MaxSim, and claim-level verification.",
+  "type": "module",
+  "bin": {
+    "siftline": "./src/cli/main.ts"
+  },
+  "scripts": {
+    "start": "node src/cli/main.ts",
+    "demo": "node src/cli/main.ts demo",
+    "eval": "node src/eval/runner.ts",
+    "repl": "node src/cli/main.ts repl",
+    "serve": "node src/cli/main.ts serve",
+    "test": "node --test tests/*.test.ts"
+  },
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "keywords": [
+    "rag",
+    "self-corrective-rag",
+    "crag",
+    "hybrid-search",
+    "knowledge-graph",
+    "typescript"
+  ],
+  "license": "MIT"
+}

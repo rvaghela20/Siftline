@@ -1,0 +1,25 @@
+{
+  "catalogVersion": "2026.10",
+  "services": [
+    {
+      "name": "gateway-edge",
+      "tier": "tier-0",
+      "owner": "platform-edge",
+      "port": 8443,
+      "dependencies": ["sentinel-proxy", "otel-collector"]
+    },
+    {
+      "name": "checkout-api",
+      "tier": "tier-0",
+      "owner": "payments-core",
+      "port": 8080,
+      "dependencies": ["pgbouncer-primary", "dlq-worker"]
+    },
+    {
+      "name": "otel-collector",
+      "tier": "tier-1",
+      "owner": "observability",
+      "port": 4317
+    }
+  ]
+}

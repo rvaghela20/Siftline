@@ -1,0 +1,9 @@
+# Feature Flags (Production Cluster)
+# updatedAt: 2026-10-05
+service: gateway-edge
+flags:
+  circuit_breaker_v2: true
+  canary_percent: 15
+  dlq_auto_replay: false
+  strict_mtls_enforcement: true
+  negative_cache_404_ttl_seconds: 10

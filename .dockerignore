@@ -1,0 +1,10 @@
+.git/
+.siftline/
+.veritas/
+*.db*
+node_modules/
+dist/
+coverage/
+.env*
+tests/
+docs/

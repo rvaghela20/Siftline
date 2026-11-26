@@ -1,0 +1,4 @@
+2026-10-21T09:11:02Z level=INFO service=gateway-edge trace_id=9f81c2 route=/v2/policies status=200 latency_ms=38 cache_ttl=45s auth=mtls+jwt
+2026-10-21T09:11:09Z level=WARN service=gateway-edge trace_id=3a77d0 route=/v2/orders status=503 upstream_retries=5 breaker=OPEN fallback=redis-sentinel
+2026-10-21T09:11:10Z level=ERROR service=checkout-api trace_id=3a77d0 msg="pgbouncer statement_timeout=4500ms exceeded; enqueued to dlq_events"
+2026-10-21T09:11:18Z level=INFO service=sentinel-proxy msg="replica promoted in 6.4s; quorum=2"
